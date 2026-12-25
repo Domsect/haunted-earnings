@@ -12,6 +12,13 @@ Live demo: https://homxh.github.io/haunted-earnings/
 Built with Kiro. It is a static site with no build step: open `index.html` in
 a browser, or serve the repo root with any static file server.
 
+## Cite one disclosure offline
+
+Run `python3 examples/cite_disclosure.py 0 0` to print a Markdown note for
+the first ticker's first finding in `data/findings.json` (both indexes start
+at zero). The summary is separate from the quoted passage. Attribution uses
+the quote's own claim ID when present, not the finding's list of claims.
+
 ## What's in here
 
 | Path | What it is |
