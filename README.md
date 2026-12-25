@@ -23,4 +23,14 @@ a browser, or serve the repo root with any static file server.
 | `.kiro/specs/haunted-earnings/tasks.md` | Implementation plan, 8 sections, checkboxed |
 | `.kiro/steering/product.md` | Product + data-integrity steering for Kiro |
 
+## Compare local snapshots
+
+Run `python3 scripts/diff_data.py old/findings.json new/findings.json` offline
+with two versions of the same dataset (also works with two `removed.json` files).
+The JSON output lists `added` and `removed` finding identifiers in sorted order.
+An identifier combines ticker, filing accession, character offset and sorted
+claim IDs. Changing any of these counts as a removal and an addition; edits
+to other fields and row reordering are ignored. Duplicate occurrences count
+separately.
+
 Footnote-diff data for research use — not investment advice.
