@@ -12,6 +12,19 @@ Live demo: https://homxh.github.io/haunted-earnings/
 Built with Kiro. It is a static site with no build step: open `index.html` in
 a browser, or serve the repo root with any static file server.
 
+## Offline CSV export
+
+Use Python 3.7+ to export current findings or prior-quarter removals separately:
+
+```sh
+python3 scripts/export_disclosures.py > current.csv
+python3 scripts/export_disclosures.py data/removed.json > removed.csv
+```
+
+Each row keeps the ticker, category, section, finding, verbatim quote, SEC
+accession and character offset in source order. Import as UTF-8 CSV with
+text columns and formula evaluation disabled to preserve literal values.
+
 ## What's in here
 
 | Path | What it is |
