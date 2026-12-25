@@ -52,6 +52,57 @@ in Q3 2026. They are never current-quarter facts.
   here for the 20 display tickers.
 - Check with `python3 scripts/validate_data.py` (validates both files).
 
+## Counting disclosures by ticker
+
+Count one row per entry in a ticker's `findings` array, not one per
+`claim_ids` reference. `finding` describes the disclosure; `quote` is the
+verbatim evidence. Use `accession` to identify the filing and `char_offset`
+to locate the evidence in the source text.
+
+| Question | Per ticker | File total |
+| --- | --- | --- |
+| How many current findings made the display cut? | `display_count` | `meta.display_findings` |
+| How many prior disclosures were removed? | `removed_count` | `meta.removed_findings` |
+| How many of those have no counterpart? | Count null `closest_current` values | `meta.no_counterpart` |
+
+Join by `ticker`, not array position. Start from `removed.json` for a
+removal report: an inner join would drop three tickers. Don't add
+`removed_deduped` to `removed_count` (same rows), or subtract removals
+from display counts to estimate net change (the current side is trimmed).
+
+### Worked example: what fraction of removals are true ghosts?
+
+These synthetic Python lists stand in for the two `tickers` arrays.
+Only fields used in the calculation are shown. Python's `None` is JSON
+`null`.
+
+```pycon
+>>> current = [{"ticker": "DEMO", "display_count": 1, "removed_deduped": 2,
+...             "findings": [{"claim_ids": ["A", "B"]}]}]
+>>> removed = [
+...     {"ticker": "OLD", "removed_count": 1,
+...      "findings": [{"closest_current": None}]},
+...     {"ticker": "DEMO", "removed_count": 2,
+...      "findings": [{"closest_current": {"finding": "Lease renewed."}},
+...                   {"closest_current": None}]},
+... ]
+>>> by_ticker = {t["ticker"]: t for t in removed}
+>>> demo = current[0]
+>>> len(demo["findings"]) == demo["display_count"] == 1
+True
+>>> demo["removed_deduped"] == by_ticker[demo["ticker"]]["removed_count"]
+True
+>>> rows = [f for t in removed for f in t["findings"]]
+>>> ghosts = sum(f["closest_current"] is None for f in rows)
+>>> ghosts, len(rows), f"{ghosts / len(rows):.1%}"
+(2, 3, '66.7%')
+
+```
+
+DEMO has one displayed finding despite its two claim IDs. Its nearest
+match still counts as a removal, but not a ghost. Including OLD raises
+the ghost share from 1 of 2 for DEMO alone to 2 of 3 overall.
+
 ## Categories (12)
 
 debt and covenants 89 · revenue recognition 62 · equity comp and dilution
