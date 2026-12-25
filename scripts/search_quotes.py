@@ -1,8 +1,8 @@
 """Search local disclosure quotes with SQLite."""
 
-import argparse
 import json
 import sqlite3
+import sys
 from contextlib import closing
 from pathlib import Path
 
@@ -23,9 +23,9 @@ def search_quotes(data, text):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("text", help="literal, case-sensitive substring")
-    args = parser.parse_args()
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python3 scripts/search_quotes.py TEXT")
     path = Path(__file__).resolve().parents[1] / "data" / "findings.json"
-    for ticker, quote in search_quotes(json.loads(path.read_text(encoding="utf-8")), args.text):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for ticker, quote in search_quotes(data, sys.argv[1]):
         print(f"{ticker}: {quote}")
