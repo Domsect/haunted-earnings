@@ -23,4 +23,19 @@ a browser, or serve the repo root with any static file server.
 | `.kiro/specs/haunted-earnings/tasks.md` | Implementation plan, 8 sections, checkboxed |
 | `.kiro/steering/product.md` | Product + data-integrity steering for Kiro |
 
+## Search disclosure quotes offline
+
+From the repo root, run this Python 3 standard-library example:
+
+```sh
+python3 scripts/search_quotes.py "Shanghai's employees"
+python3 scripts/search_quotes.py '%'
+```
+
+The script loads ticker symbols and verbatim quotes from `data/findings.json`
+into an in-memory SQLite table and prints matches in dataset order.
+`WHERE instr(quote, ?) > 0` looks for a case-sensitive substring in the quote
+only. The argument is bound as text, so apostrophes, `%` and `_` are literal.
+No matches produce no output.
+
 Footnote-diff data for research use — not investment advice.
