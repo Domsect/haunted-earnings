@@ -18,6 +18,7 @@ a browser, or serve the repo root with any static file server.
 | --- | --- |
 | `data/findings.json` | Display dataset: 20 tickers, 449 findings (399 KB) |
 | `data/DATA-README.md` | Provenance, coverage, categories, data rules |
+| `python3 scripts/issuer_concentration.py` | Offline: top five issuers by displayed findings, with individual and cumulative shares of all displayed findings. Ties break alphabetically by ticker. |
 | `.kiro/specs/haunted-earnings/requirements.md` | EARS-style requirements (6 requirements) |
 | `.kiro/specs/haunted-earnings/design.md` | Architecture, data model, visual design, testing |
 | `.kiro/specs/haunted-earnings/tasks.md` | Implementation plan, 8 sections, checkboxed |
