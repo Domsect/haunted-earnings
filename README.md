@@ -23,4 +23,13 @@ a browser, or serve the repo root with any static file server.
 | `.kiro/specs/haunted-earnings/tasks.md` | Implementation plan, 8 sections, checkboxed |
 | `.kiro/steering/product.md` | Product + data-integrity steering for Kiro |
 
+## Quote lengths
+
+Run `python3 scripts/quote_lengths.py` offline to see the median and
+minimum–maximum range across all display findings in `data/findings.json`.
+Each quote counts once per finding, including whitespace. Characters are
+Unicode code points, not UTF-8 bytes.
+
+Run the synthetic tests with `python3 -m unittest discover -s tests`.
+
 Footnote-diff data for research use — not investment advice.
