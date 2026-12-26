@@ -12,6 +12,15 @@ Live demo: https://homxh.github.io/haunted-earnings/
 Built with Kiro. It is a static site with no build step: open `index.html` in
 a browser, or serve the repo root with any static file server.
 
+## Sample disclosures for manual review
+
+Run `python3 scripts/sample_disclosures.py` offline to read up to five current
+findings alongside their quotes, tickers, accessions and character offsets.
+The example sorts the displayed fields before sampling without replacement
+with seed 42. With the same data and Python version, reordering tickers or
+findings won't change the selection or reading order. Change the seed for
+another spot check, not a representative survey.
+
 ## What's in here
 
 | Path | What it is |
