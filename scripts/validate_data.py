@@ -16,8 +16,23 @@ DEFAULT_REMOVED = DATA_DIR / "removed.json"
 REQUIRED_STR = ("finding", "category", "quote", "accession")
 
 
+def check_duplicate(seen, sym, finding, where, errors):
+    accession = finding.get("accession")
+    offset = finding.get("char_offset")
+    ids = finding.get("claim_ids")
+    if not (isinstance(sym, str) and isinstance(accession, str) and accession.strip()
+            and type(offset) is int and isinstance(ids, list) and ids
+            and all(isinstance(cid, str) for cid in ids)):
+        return
+    key = (sym, accession, offset, tuple(sorted(ids)))
+    if key in seen:
+        errors.append(f"{where}: duplicate disclosure at {accession}:{offset}")
+    seen.add(key)
+
+
 def validate(data):
     errors = []
+    seen = set()
     tickers = data.get("tickers")
     if not isinstance(tickers, list):
         return ["top level: 'tickers' is missing or not a list"]
@@ -33,6 +48,7 @@ def validate(data):
             ids = f.get("claim_ids")
             cid = ",".join(ids) if isinstance(ids, list) and ids else f"index {i}"
             where = f"{sym} {cid}"
+            check_duplicate(seen, sym, f, where, errors)
             for key in REQUIRED_STR:
                 v = f.get(key)
                 if not isinstance(v, str) or not v.strip():
@@ -63,6 +79,7 @@ def validate_removed(data, categories=None):
         return ["removed top level: 'tickers' is missing or not a list"]
     total = 0
     ghosts = 0
+    seen = set()
     for t in tickers:
         sym = t.get("ticker", "?")
         findings = t.get("findings")
@@ -74,6 +91,7 @@ def validate_removed(data, categories=None):
             ids = f.get("claim_ids")
             cid = ",".join(ids) if isinstance(ids, list) and ids else f"index {i}"
             where = f"{sym} {cid} (removed)"
+            check_duplicate(seen, sym, f, where, errors)
             for key in REQUIRED_STR:
                 v = f.get(key)
                 if not isinstance(v, str) or not v.strip():
