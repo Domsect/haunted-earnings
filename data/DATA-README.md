@@ -52,6 +52,13 @@ in Q3 2026. They are never current-quarter facts.
   here for the 20 display tickers.
 - Check with `python3 scripts/validate_data.py` (validates both files).
 
+## Counts by filing
+
+Run `python3 scripts/filing_counts.py data/findings.json` from the repo root
+to count each finding once by its primary accession. Use `data/removed.json`
+separately for prior-quarter removals. An accession identifies a filing,
+not a form type; the datasets do not label individual rows with a form type.
+
 ## Categories (12)
 
 debt and covenants 89 · revenue recognition 62 · equity comp and dilution
